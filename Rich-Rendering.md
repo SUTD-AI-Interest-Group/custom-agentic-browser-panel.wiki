@@ -75,19 +75,38 @@ kept rendering its preview for the rest of the session. **A privacy setting must
 be the first thing consulted, not the second** — anything cached in front of it is
 a hole.
 
-## Still open: LaTeX self-correction
+## Built: LaTeX self-correction
 
-The most recent spec on `main`
+When this page was first written, the most recent spec on `main`
 ([`2026-07-13-latex-self-correction-design.md`](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/blob/main/docs/superpowers/specs/2026-07-13-latex-self-correction-design.md))
-diagnoses a **reproduced, unfixed** failure: a single stray or unbalanced `$`
-mid-paragraph desyncs KaTeX's `$…$` pairing and cascades — dragging *neighbouring
-valid* math out of the renderer and into raw text. Measured: 4 rendered math nodes
-collapse to 1.
+diagnosed a **reproduced** failure we had *not* yet fixed: a single stray or
+unbalanced `$` mid-paragraph desyncs KaTeX's `$…$` pairing and cascades — dragging
+*neighbouring valid* math out of the renderer into raw text. Measured: 4 rendered
+math nodes collapse to 1. Smaller local models trip it even with the prompt nudge and
+the `writing-math` skill in place.
 
-It's triggered by smaller local models even with the prompt nudge and the
-`writing-math` skill in place. We have a design. We have not built it. It is
-listed here rather than quietly omitted, because a blog that only documents the
-bugs you *fixed* is marketing.
+It's built now, in two layers, deliberately ordered cheap-first:
+
+- **A deterministic validator/neutraliser** (`d983878`), run before the final render
+  (`6f6529f`). It's pure and unit-tested, contains no model, and only claims to catch
+  **structural, KaTeX-detectable** errors — the spec bounds the contract to exactly
+  that (`d59ab80`), because promising to repair *semantically* wrong LaTeX with a
+  regex is how you ship a worse bug than the one you started with.
+- **A silent, post-turn repair pass** (`93aec77` primitives → `57afb0b` orchestrator
+  → `8c343c2`) that re-asks the model to fix math a bubble still can't compile, then
+  splices the correction back in by offset. It runs *after* the turn, so it never
+  blocks streaming, and it drives the "fixing math…" indicator.
+
+Two fixes landed almost immediately after — the usual tax on anything that touches a
+stream: `de36132` repairs **every** text part of a bubble, not just the first (a
+reply with two math-bearing paragraphs had only the first one healed); and `1b113d2`
+**rejects a repair that comes back with no delimiters** before persisting it, so a
+model that "fixes" `$x$` into a bare `x` can't silently delete the very math it was
+asked to save.
+
+We left this section's old title — "Still open" — behind on purpose. A log that
+quietly edits its unfinished work into finished work, with no visible seam, is just
+marketing with better production values.
 
 ## One anecdote we're keeping
 

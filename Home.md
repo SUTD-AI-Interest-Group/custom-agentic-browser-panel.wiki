@@ -16,16 +16,16 @@ bug, there's a commit, a comment, or a regression test behind it.
 
 | | |
 | --- | --- |
-| **Span** | 10–13 July 2026 |
-| **Commits** | 180 |
-| **`feat`** | 67 |
-| **`docs` (specs + plans)** | 33 |
-| **`fix` / `harden`** | 33 |
+| **Span** | 10–20 July 2026 |
+| **Commits** | 243 |
+| **`feat`** | 94 |
+| **`docs` (specs + plans)** | 45 |
+| **`fix` / `harden`** | 47 |
 
-That ratio is the most honest summary of how this was built. **A third of the
-commits are design work that produced no running code**, and another third are
-fixes and hardening *after* a feature already "worked." Almost every capability
-in the codebase landed as the same three-beat sequence:
+That ratio is the most honest summary of how this was built. **More than a third of
+the commits produced no feature code at all** — 45 are design specs and plans, and
+another 47 are fixes and hardening *after* a feature already "worked." Almost every
+capability in the codebase landed as the same three-beat sequence:
 
 ```
 docs: design for X          ← the spec: what, why, what we are NOT doing
@@ -34,7 +34,8 @@ feat: X                     ← the build
 fix: / harden: …            ← what the build taught us
 ```
 
-Twenty design specs and nine implementation plans are still in the repo under
+Twenty-five design specs and thirteen implementation plans are still in the repo
+under
 [`docs/superpowers/`](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/tree/main/docs/superpowers).
 One of them — `docs: drop abandoned LM Studio/SSE design spec` (`c0f77af`) — was
 deleted rather than built. Designing something and then *not* building it is a
@@ -52,10 +53,11 @@ result, not a waste.
 | Page | What it covers |
 | --- | --- |
 | [The Agent Turn Loop](The-Agent-Turn-Loop) | One turn, the approval gate, and why the gate is the security model |
+| [Providers and Reasoning](Providers-and-Reasoning) | One capability profile per provider — native vs compatible adapters, and the reasoning-effort dial |
 | [Progressive Tool Disclosure](Progressive-Tool-Disclosure) | Shrinking the toolset the model sees — and the dead-end it created |
 | [Page Control](Page-Control) | Clicking and typing on real pages behind two nested gates |
 | [Agent Perception](Agent-Perception) | Making a model *see*: the vision probe, set-of-marks, screenshots |
-| [Long-Horizon Turns](Long-Horizon-Turns) | Checkpoints, continuation chains, and running out of steps gracefully |
+| [Long-Horizon Turns](Long-Horizon-Turns) | Checkpoints, continuation chains, steering a live turn, and running out of steps gracefully |
 | [Deep Research](Deep-Research) | A phased pipeline over a notebook, in an offscreen document |
 | [Autonomous Browsing](Autonomous-Browsing) | Letting the research agent drive a real tab — and the policy that fences it |
 | [Memory and Dreaming](Memory-and-Dreaming) | Two-tier memory, consolidated while you're away |

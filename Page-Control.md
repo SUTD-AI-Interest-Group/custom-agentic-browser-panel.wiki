@@ -64,6 +64,17 @@ no policy setting — not even `Always` — can suppress them.
 This is the load-bearing distinction of the whole product. A blanket "you may
 control this page" is *not* consent for the irreversible step buried inside it.
 
+### AutofillForm: the same session, per-field consent
+
+`AutofillForm` is the one other tool that acts *inside* a granted session. It types
+the user's saved `profile` memories — name, email, address — into the fields the
+model maps by `[index]`, and it inherits both gates while adding a rule of its own:
+**submit is never part of the tool**, and any *sensitive* field (password, payment)
+still raises a one-shot point-of-no-return card. Its sharpest edge — carrying your
+PII across an origin change mid-fill — is told as a
+[Security near-miss](Security-and-the-Permission-Model#the-near-miss); the fix is the
+same "re-check the origin every field" lesson as the cross-origin fence above.
+
 ## The hardening pass, and what it caught
 
 `76467a0` — *"Harden page-control gate: one-time confirms, cross-origin click

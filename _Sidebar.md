@@ -8,6 +8,7 @@
 
 **Features**
 - [The Agent Turn Loop](The-Agent-Turn-Loop)
+- [Providers and Reasoning](Providers-and-Reasoning)
 - [Progressive Tool Disclosure](Progressive-Tool-Disclosure)
 - [Page Control](Page-Control)
 - [Agent Perception](Agent-Perception)

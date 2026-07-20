@@ -74,10 +74,12 @@ screenshot it never perceived.
 So the panel **probes**. `src/agent/vision.ts` sends a tiny canvas image
 containing a random code, once per provider+model, and grants the model
 vision-capable status **only if it echoes the code back**. The verdict is cached.
-And the consequence is deliberately harsh: for a model that fails the probe, the
-`Screenshot` tool is **deleted from the toolset entirely** — because a tool whose
-entire product is an image is *worse than absent* for a model that cannot see. It
-would call it, receive nothing, and retry forever.
+And the consequence respects the limit rather than papering over it: a model that
+fails the probe still gets the screenshot tools, but `planShotDelivery` withholds the
+*image* from it and says so in words — while the human, who can see, still gets the
+picture. (The first cut simply **deleted** the tool from a blind model's toolset; that
+killed the retry-forever loop but also threw away the user's screenshot — see
+[Agent Perception](Agent-Perception#the-tool-split-and-stopped-vanishing).)
 
 The same honesty about limits produced **progressive tool disclosure**: rather
 than assume a model can pick correctly from twenty tool schemas, the panel ships

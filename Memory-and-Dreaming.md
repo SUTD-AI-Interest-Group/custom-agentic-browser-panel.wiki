@@ -23,18 +23,30 @@ Episodes become memories while you're away. The model re-reads unconsolidated
 episodes alongside its current memories and emits operations — **add**, **update**
 (merge duplicates), **delete** (forget stale entries) — plus a compact day summary.
 
-It is fully automatic and has no user-facing trigger:
+For a long time it was fully automatic with no user-facing trigger — two hardcoded
+numbers, shipped in the very first commit:
 
 ```ts
 MIN_INTERVAL_MS = 20h   // don't dream more than ~once a day
 MIN_IDLE_MS     = 30m   // and never mid-conversation
 ```
 
-**An honest footnote:** those two numbers shipped in the very first commit and
-have never been changed. They are not empirically derived, and we're not going to
-pretend otherwise — they encode a design intent ("looser than daily; never while
-the user is around") rather than a measurement. If this feature ever misbehaves,
-that's the first place we'd look.
+**The honest footnote used to end there:** those numbers were never empirically
+derived — they encoded a design intent ("looser than daily; never while the user is
+around") rather than a measurement, and we said so in as many words. On 20 July
+`f0f96c4` finally acted on it and made the interval a **setting** (`dreamIntervalMs`,
+30 min–24 h, default 24 h). The background alarm period now adapts to
+`min(interval, 60min)` and reschedules whenever settings change, so a 30-minute
+choice is genuinely honoured rather than quietly rounded up to the old daily cadence.
+The **idle guard stayed fixed at 30 min** — "never mid-conversation" is a safety
+property, not a preference, so it isn't yours to loosen.
+
+The same commit added the controls the footnote implied were missing: a **"Dream
+now"** button that runs a cycle on demand (bypassing both gates), a **"Reset
+memory"** that wipes memories, episodes, and dream state through one shared path, and
+a separate **dreaming model** pick (`dreamModel`, falling back to the chat model) — a
+small, cheap model is the right fit for an unwatched background cycle, mirroring the
+`titleModel` split.
 
 The dream output is parsed defensively, because *"the model's JSON discipline
 varies"* — with hard caps (`MAX_ADDS_PER_DREAM = 12`, `MAX_MEMORY_CHARS = 600`,

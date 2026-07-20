@@ -25,8 +25,11 @@ The distinctions here matter more than they look:
 
 1. **Absent** — the tool is *removed from the ToolSet*, so the model never learns
    it exists. This is what a `never` policy does, what active-tab mode does to
-   `ReadTabs`, what an ungranted browsing permission does to that data source, and
-   what a failed vision probe does to `Screenshot`.
+   `ReadTabs`, and what an ungranted browsing permission does to that data source.
+   (A failed vision probe *used* to do this to the screenshot tool; since 20 July it
+   doesn't — the tool stays present and `planShotDelivery` merely withholds the image
+   from a blind model, keeping the capture for the user. See
+   [Agent Perception](Agent-Perception#the-tool-split-and-stopped-vanishing).)
 2. **Gated** — the tool exists, the model can call it, and `execute()` suspends
    until a human clicks.
 3. **Auto-approved** — a tool the user has set to `Always`, or one that touches

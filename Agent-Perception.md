@@ -25,12 +25,12 @@ The verdict is cached in `chrome.storage.local` per provider+model, so the probe
 runs at most once per model. And the code is deliberately **fixed**, not random —
 varying it would gain nothing and defeat the cache.
 
-The consequence is intentionally severe: for a model that fails the probe, the
-`Screenshot` tool is **deleted from the ToolSet entirely**, by the same mechanism
-as a `never` policy. Not hidden — *absent*, so `ToolSearch`/`GetTool` cannot
-resurrect it. A tool whose entire product is an image is **worse than absent** for
-a model that cannot see: it will call it, receive nothing useful, and retry
-forever.
+The original consequence was intentionally severe: for a model that failed the
+probe, the screenshot tool was **deleted from the ToolSet entirely**, by the same
+mechanism as a `never` policy — a tool whose entire product is an image is *worse
+than absent* for a model that cannot see; it will call it, get nothing back, and
+retry forever. That was the right instinct about the *loop* and the wrong mechanism,
+and 20 July replaced it — see [The tool split, and stopped vanishing](#the-tool-split-and-stopped-vanishing).
 
 `7f7d0f9` later bounded the probe with a 20-second timeout, because a hung
 provider on a one-shot probe call otherwise hangs the feature it gates.
@@ -81,8 +81,8 @@ metadata, not a channel-level assumption.
 
 ## Two registries, deliberately kept apart
 
-The `Screenshot` tool (`6f0249a`) needed a *second* registry, and the temptation
-was to extend the first one. We didn't:
+The `Screenshot` tool (`6f0249a`, now split into `GetScreenshot`/`GetElementScreenshot`)
+needed a *second* registry, and the temptation was to extend the first one. We didn't:
 
 | | `domIndex` | `regionIndex` |
 | --- | --- | --- |
@@ -128,3 +128,31 @@ Three things the naive version gets wrong:
 The full-resolution PNG lives in its own IndexedDB store; the tool returns a
 `shotId`, and the UI reads the picture from disk. Only an ~8KB thumbnail ever goes
 near the transcript.
+
+## The tool split, and stopped vanishing
+
+`6f0249a` shipped a single `Screenshot` tool. On 20 July a fresh spec
+([`2026-07-20-screenshot-tools-design.md`](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/blob/main/docs/superpowers/specs/2026-07-20-screenshot-tools-design.md))
+reworked it into two — **`GetScreenshot`** (the rendered viewport, `fullPage:true`
+for the stitched strip) and **`GetElementScreenshot`** (one `[rN]` region) — and,
+more importantly, changed *who is allowed to have them*.
+
+Deleting the tool from a blind model's ToolSet, it turned out, threw away a real
+feature: **every capture is also a user-facing artifact.** A text-only model can't
+*see* a screenshot, but the human watching the panel absolutely can — and a
+screenshot the user asked for shouldn't vanish because the model behind the panel
+happens to lack eyes. So `80030e8` made both tools **always present**, and `1099b4f`
+moved the vision decision out of "does the tool exist" and into a pure router,
+`planShotDelivery`:
+
+- **`send`** — vision-capable and within image budget: the shot is queued to the
+  model *and* saved for the user.
+- **`blind` / `budget`** — the model can't see it (or we're out of image budget):
+  the shot is still saved and rendered for the user, and the tool result tells the
+  model *in words* that no image was sent, so it doesn't loop waiting for one.
+
+The old lesson — "a tool whose product is an image is worse than absent for a blind
+model" — was right about the *loop* and wrong about the *tool*. The loop is killed by
+the honest text result, not by deleting the tool; and this way the user keeps their
+picture. `planShotDelivery` is pure and unit-tested, which is the tell that the hard
+part was always the *decision*, not the capture.

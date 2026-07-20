@@ -72,6 +72,44 @@ to break it:
 A system that quietly gets *more permissive* the longer it runs is the exact
 failure mode people fear from agents. The budget refreshes; the consent does not.
 
+## Steering a turn without stopping it
+
+The continuation chain buys one more thing, added on 20 July
+([`2026-07-20-agent-steering-design.md`](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/blob/main/docs/superpowers/specs/2026-07-20-agent-steering-design.md)):
+letting the user **redirect a running turn** — add a constraint, correct course —
+without hitting Stop and starting over.
+
+The tempting design was to inject the steer into the *current* step, through the
+same `imageQueue` channel that feeds images mid-cycle. `9876c52` rejected that and
+reused the chain instead, because the chain already does the hard part:
+
+- **Enqueue, don't interrupt.** A composer submit while the agent is streaming is
+  *not* a new turn — `steer()` assembles it exactly like any user message and pushes
+  it onto `steerQueueRef`. The queue holds *promises*, so the pending flag flips true
+  the instant you submit, even while the steer is still resolving its attached tab —
+  a steer that is still assembling can't be missed at a cycle boundary.
+- **Halt at the boundary, never mid-action.** `runAgentTurn` gained exactly one
+  option, `steerPending?: () => boolean`, OR'd into its existing `stopWhen` beside
+  the step ceiling and `Checkpoint`. The loop stops after the *current* step finishes
+  — never mid-token, never mid-tool, and during page control never mid-click. A steer
+  physically cannot jump an open approval card; it lands the moment the pending step
+  resolves.
+- **Drain into history as a real user turn.** After each cycle, `runTurnChain`
+  splices the queued steers into history as ordinary user bubbles, opens a fresh
+  assistant bubble beneath, and continues — on a fresh step budget that is **not**
+  charged against `MAX_AUTO_CONTINUES`, because the user drove it. History comes out
+  correctly ordered for free: `[…, "do X", work-so-far, "actually, Y", continuation]`.
+
+Two properties fall out of reusing the chain rather than fighting it. A steer can
+carry a screenshot or page context, and those ride the *ordinary user-history path*
+— a user message may hold an image part where a tool result may not (the
+[imageQueue invariant](Agent-Perception#the-dead-letter-box)), so no new plumbing is
+needed. And Stop stays unambiguous: `stop()` clears the queue, so pending steers are
+*discarded* — you asked to stop, not to redirect. The `steerPending` stop-condition
+is pinned by a regression test in `agent.test.ts`, because a feature that silently
+stops working is this project's recurring nightmare — which is exactly the next
+section.
+
 ## The bug that made the whole thing inert
 
 Told in full in [The Agent Turn Loop](The-Agent-Turn-Loop#2-finishreason-doesnt-say-what-the-docs-imply):
