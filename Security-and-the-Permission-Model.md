@@ -16,6 +16,8 @@ them up.
 | Any agent tool (foreground) | yes | `requestApproval` card — `execute()` suspends on it |
 | Page control, per session | yes | one card naming the page + the agent's stated plan |
 | Page control, irreversible step | yes | **one-shot** card, every time, no bypass |
+| MCP tool call (agent-initiated) | yes | same card, under two-level policy: per-tool override → server default → ask |
+| MCP tool call (app-initiated, from an app card) | yes | same card again — scoped to the app's own server, "Allow this chat" covers a poll loop |
 | Research web egress | **no** | SSRF guard (pure, tested) |
 | Research browsing a real tab | **no** | `browsePolicy` (pure, tested) |
 
@@ -68,6 +70,26 @@ a purchase, or a non-search form submit.
 
 The instinct to have the model judge its own safety is strong and wrong. **A model
 can be argued with. A pure function cannot be prompt-injected.**
+
+## MCP: when third parties enter the chat
+
+[MCP support](MCP-Servers-and-Apps) added the first *third-party code* to the
+system — remote servers with arbitrary tools, and apps that render their own
+HTML in the transcript. The gates extend rather than multiply:
+
+- **Every MCP tool call stops on the same approval card**, agent-initiated or
+  app-initiated, under a two-level policy (per-tool override → server default →
+  `ask`). `never` at either level means the tool is not built into the ToolSet
+  at all — absent beats denied, again.
+- **An app is fenced to its producing server.** Its `tools/call` goes through a
+  host callback that fixes the server name by construction; the bridge grants
+  nothing. Its `ui/message` text becomes a composer *draft* — an app can
+  suggest words, never speak as you.
+- **App HTML runs in a manifest-sandboxed page**: unique origin, no `chrome.*`
+  APIs, nested iframe with `allow-scripts` and never `allow-same-origin`.
+- **OAuth popups launch only from a user click.** Background reconnects get a
+  provider that refuses interaction and park at *needs auth*. Tokens live in
+  their own storage keys, never in the exportable `mcpServers` JSON.
 
 ## The SSRF guard, and why it took three commits
 

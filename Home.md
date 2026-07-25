@@ -16,11 +16,11 @@ bug, there's a commit, a comment, or a regression test behind it.
 
 | | |
 | --- | --- |
-| **Span** | 10–20 July 2026 |
-| **Commits** | 243 |
-| **`feat`** | 94 |
-| **`docs` (specs + plans)** | 45 |
-| **`fix` / `harden`** | 47 |
+| **Span** | 10–24 July 2026 |
+| **Commits** | 310 |
+| **`feat`** | 129 |
+| **`docs` (specs + plans)** | 57 |
+| **`fix` / `harden`** | 59 |
 
 That ratio is the most honest summary of how this was built. **More than a third of
 the commits produced no feature code at all** — 45 are design specs and plans, and
@@ -34,7 +34,7 @@ feat: X                     ← the build
 fix: / harden: …            ← what the build taught us
 ```
 
-Twenty-five design specs and thirteen implementation plans are still in the repo
+Thirty-two design specs and sixteen implementation plans are still in the repo
 under
 [`docs/superpowers/`](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/tree/main/docs/superpowers).
 One of them — `docs: drop abandoned LM Studio/SSE design spec` (`c0f77af`) — was
@@ -64,6 +64,7 @@ result, not a waste.
 | [Skills](Skills) | Reusable instruction bundles the agent can load on its own |
 | [Rich Rendering](Rich-Rendering) | Markdown, KaTeX, citations, link cards — and a sanitizer that ate our math |
 | [Observability](Observability) | Optional Langfuse tracing, and failures that refuse to stay silent |
+| [MCP Servers and Apps](MCP-Servers-and-Apps) | Third-party MCP servers — the standard JSON, OAuth via chrome.identity, rich results, and interactive apps in a sandboxed iframe |
 
 ## Cross-cutting
 

@@ -34,6 +34,12 @@ that call cannot be written.
 retry forever. Delete it from the ToolSet — for a `never` policy, an ungranted
 permission, or a model that failed the vision probe.
 
+**Don't implement a protocol from memory when the counterparty ships a
+validator.** Our first MCP Apps handshake was written from memory of the
+announcement; real apps zod-validated it and rendered the rejection *as their
+UI*. The fix was reading the actual spec — and the app's validation error was
+the most precise bug report we ever received.
+
 ## On the platform
 
 **MV3 is not Node, and half the ecosystem's advice doesn't apply.** The service
@@ -60,6 +66,23 @@ assigned **synchronously, before any `await` yields**.
 **Some headers are not yours to send.** We set a `User-Agent` to get past a bot
 wall. Browsers silently drop it — it's a forbidden header. Our retry logic could
 never have worked, and nothing said so.
+
+**Your dependency's code generation is your CSP violation.** MV3 bans eval with
+no opt-out, and the MCP SDK's default schema validator (Ajv) compiles schemas
+with `new Function` — so the first `listTools()` killed the connection. Audit
+what your dependencies *generate*, not just what they request.
+
+**Never run interactive UX on a network timeout's clock.** Our first OAuth flow
+launched the login popup from inside an MCP request, whose 60-second timer kept
+ticking while the user typed their password. Slow logins "timed out" even when
+the user approved. Anything that waits on a human belongs outside anything that
+waits on a deadline.
+
+**A rebuilt `dist/` is not a reloaded extension.** We chased a "recurring" CSP
+bug that was simply the old code still running in an un-reloaded panel — and
+only bundle archaeology (grep the minified output for the fix) settled it. Bump
+the version on every meaningful build; humans need to know which build they're
+arguing with.
 
 ## On process
 

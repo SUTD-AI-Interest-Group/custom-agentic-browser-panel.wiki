@@ -19,6 +19,7 @@
 - [Skills](Skills)
 - [Rich Rendering](Rich-Rendering)
 - [Observability](Observability)
+- [MCP Servers and Apps](MCP-Servers-and-Apps)
 
 **Cross-cutting**
 - [Security and the Permission Model](Security-and-the-Permission-Model)
