@@ -1,5 +1,13 @@
 # MCP Servers and Apps
 
+**October–November 2026 follow-up:** modern transport/OAuth, opt-in update
+subscriptions, interactive clarification, durable server tasks and verified
+remote skills have since merged into `main`. The separate November optimisation
+branch adds task-alarm and background-client cleanup. See
+[November 2026 Update](November-2026-Update) for the integration boundaries and
+[Background Work and Cleanup](Background-Work-and-Cleanup) for resource ownership.
+The original integration story follows.
+
 **Goal.** Let users plug any Model Context Protocol server into the panel — the
 standard `mcpServers` JSON they already have, OAuth and all — and give the agent
 the **full protocol surface**: tools, resources, prompts, rich media results,
