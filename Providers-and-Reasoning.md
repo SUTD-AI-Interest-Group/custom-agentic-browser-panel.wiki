@@ -18,7 +18,7 @@ pretending the usual three-beat ritual ([Home](Home)) happened, because it didn'
 ## ChatGPT plan (unreleased)
 
 This section describes the local-companion implementation committed in the
-November optimisation branch, still unmerged at the time of writing. See
+November optimisation branch, now integrated with the newer `main` updates. See
 [November 2026 Update](November-2026-Update) for its integration status.
 
 ChatGPT plan is a separate provider from OpenAI API-key billing. It appears in

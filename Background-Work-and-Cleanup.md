@@ -6,8 +6,8 @@ owns it, and what releases it on completion, Stop, failure or disconnection.
 
 This is the cleanup follow-up to [Simplifying Lychee](Simplifying-Lychee), included
 in [`9180e33`](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/commit/9180e33bb35e1cf688a8861443307aacbe6e7b8d)
-on 11 November 2026. It is pushed on `codex/optimisation-background-cleanup` and
-unmerged at the time of writing.
+on 11 November 2026. The later merge preserves the newer MCP updates as well;
+the [11 November integration record](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/blob/main/docs/verification/2026-11-11-optimisation-merge.md) documents the compatibility fixes and additional checks.
 
 ## Saved work and live work have different lifetimes
 

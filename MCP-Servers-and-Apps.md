@@ -228,8 +228,10 @@ exactly which four fields it wanted.
 The sections below were previously recorded only in the website's copy of this
 wiki. They describe the implementation in the November snapshot
 [`9180e33`](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/commit/9180e33bb35e1cf688a8861443307aacbe6e7b8d).
-That branch has not yet integrated all the October MCP changes now on `main`;
-use the [integration record](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/blob/bb027218be5b0be384232f4d99b44fc86fff2afb/docs/development-handoff.md)
+That snapshot originally preceded integration of the October MCP changes. The
+11 November merge now preserves both protocol paths with separate migrated task
+stores and shared erasure; the sections below retain the SDK protocol details.
+For the October modern-protocol implementation, use the [integration record](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/blob/bb027218be5b0be384232f4d99b44fc86fff2afb/docs/development-handoff.md)
 for the merged transport, clarification, task and skill flows.
 
 Tools declaring `execution.taskSupport: "required"` or `"optional"` use task

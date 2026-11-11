@@ -6,9 +6,10 @@ looking at what happens between features as carefully as the features themselves
 
 This is the 11 November 2026 optimisation pass, recorded in
 [`9180e33`](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/commit/9180e33bb35e1cf688a8861443307aacbe6e7b8d).
-At the time of writing, it is pushed on `codex/optimisation-background-cleanup`
-and has not been merged into `main`. The measurements below describe that work;
-they are not a store-release announcement.
+The initial snapshot was pushed on `codex/optimisation-background-cleanup`. It
+has since been integrated with the newer `main` updates; see the [11 November integration record](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/blob/main/docs/verification/2026-11-11-optimisation-merge.md).
+The measurements below retain the original optimisation cutoff. This is not a
+store-release announcement.
 
 ## Start with the screen
 

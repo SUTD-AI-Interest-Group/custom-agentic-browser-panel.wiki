@@ -10,19 +10,22 @@ every screen, state transition and background process more complicated. The
 
 ## Where the code stands
 
-There are two development histories to keep clear here:
+Two development histories are now integrated. The [11 November integration record](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/blob/main/docs/verification/2026-11-11-optimisation-merge.md)
+records how the merge preserved both and what was checked.
 
 - **Merged into `main`:** the October MCP transport/OAuth/subscription work,
   interactive clarification, durable server tasks, remote skills and the
   follow-up user-journey fixes. The
   [integration record](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/blob/bb027218be5b0be384232f4d99b44fc86fff2afb/docs/development-handoff.md)
   records the 17 October merge and its verification.
-- **Pushed, still unmerged on 11 November:** the optimisation and background
+- **The optimisation snapshot, now integrated:** the optimisation and background
   cleanup snapshot at
   [`9180e33`](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/commit/9180e33bb35e1cf688a8861443307aacbe6e7b8d),
   on `codex/optimisation-background-cleanup`. This also commits the supporting
   durable-chat, Studio, page-watch and local-companion work already present in
-  that checkout. It is not yet an integration of all the newer `main` changes.
+  that checkout. The subsequent merge also retains the newer `main` changes,
+  migrates both MCP task formats, and connects background clarification to the
+  panel. The combined suite passes 2,229 tests across 182 files.
 
 The repository records a 0.5.0 store submission on 14 October with manual
 publishing. That is a historical submission record; this wiki update does not
