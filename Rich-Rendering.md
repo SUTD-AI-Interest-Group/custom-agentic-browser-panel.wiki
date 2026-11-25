@@ -108,6 +108,14 @@ We left this section's old title — "Still open" — behind on purpose. A log t
 quietly edits its unfinished work into finished work, with no visible seam, is just
 marketing with better production values.
 
+## Loading it only when it is needed
+
+Most replies contain no math, yet KaTeX used to load with the panel. Since
+24 November (`7471c4b`) it loads the first time a reply needs it. Together with
+the HTML parser and the MCP client, which went lazy in the same change, that took
+the side panel's startup code from 2,237 to 1,649 kB. See the
+[Late November 2026 Update](Late-November-2026-Update).
+
 ## One anecdote we're keeping
 
 The rich-rendering spec records that a user-reported raw-`$$` bug **could not be

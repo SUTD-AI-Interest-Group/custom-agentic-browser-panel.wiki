@@ -5,6 +5,51 @@ got wrong twice.
 
 ---
 
+## From the late-November pass
+
+**Moving where code runs moves where its state lives.** When durable chat moved
+tool execution into the service worker, the page-control session went with it.
+Three panel features kept asking the panel's own gate, which no longer held
+anything, so each was told "no session" every time: compaction did not pause,
+the control tools were not preloaded, and the model was never told a session was
+open. Each side passed its own tests. When execution crosses a realm boundary,
+list every reader of the state that moved. See
+[Page Control](Page-Control).
+
+**Measure bytes, not calls.** Five writes a second to IndexedDB sounded harmless.
+Each one rewrote a 402 KB record that grew with the conversation: 2.3 MB/s for one
+streaming reply. Splitting what changes from what never changes brought it to
+7.5 KB/s. The call count was the same before and after.
+
+**A lazy load is a new way to fail, and only the code path can show it.** Making
+the MCP client load on demand was fine in the panel. In the service worker,
+`import()` is disallowed, and the failure appears only when that path runs. 2,800
+unit tests passed. A browser fixture that asserted one poll had happened caught
+it. Code shared between realms takes the strictest realm's rules.
+
+**Read the failing run before you change the prompt.** Gemma was not refusing to
+visualize. It decided to, then wrote Claude-style `<artifact>` tags into its reply,
+which render nothing. Adding a trigger did not help. Saying plainly that only the
+tool call creates an artifact did. The obvious improvement, keeping the tool
+always loaded, measured worse. The harness kept every reply, which is the only
+reason the cause was findable.
+
+**Name the outcome, not the mechanism.** The on-device decider never unticked a
+pre-ticked box when the option said `click [7]`. Phrased as `untick [7]`, the
+action became one it could recognise. A model picks from what the list appears
+to offer.
+
+**Accurate is not fast.** Driver mode made no wrong action in 37 steps and was not
+faster end to end. The model decided in 0.15 s; the seconds went to a profile
+lookup, cards and settles around it. Profile the whole loop before you optimise
+the part you built.
+
+**Check which code is running before you debug it.** Relaunching a test browser
+with a new build kept the old cached service-worker script, which looked exactly
+like a migration bug. A misaligned set-of-marks overlay turned out to be
+Playwright reporting a pixel ratio of 1 while capturing at 2×. The harness is part
+of the system under test.
+
 ## From the November optimisation pass
 
 **A hidden component can still own expensive work.** Retaining chats preserves

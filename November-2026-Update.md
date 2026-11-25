@@ -1,5 +1,9 @@
 # November 2026 Update
 
+> **Later on 24 November** the local ChatGPT companion described below was
+> removed before reaching a release, and durable chat runs were split into two
+> records. See the [Late November 2026 Update](Late-November-2026-Update).
+
 The recent work has been about making Lychee easier to live with as it does more:
 chats that continue in the background, page-specific tools, Studio, scheduled
 watches, and fewer things waking up when nobody needs them.
@@ -64,7 +68,8 @@ or inaccessible, the watch needs attention instead of guessing. The
 [page-watch guide](https://github.com/SUTD-AI-Interest-Group/custom-agentic-browser-panel/blob/9180e33bb35e1cf688a8861443307aacbe6e7b8d/docs/features/page-watches.md)
 also explains missed intervals, user-owned tabs and notification limits.
 
-**The local ChatGPT companion has a separate lifetime and trust boundary.** The
+**The local ChatGPT companion has a separate lifetime and trust boundary.**
+*(Removed on 24 November; kept here as the record of what was integrated.)* The
 branch includes an optional native messaging companion, installed separately,
 that keeps its credentials outside extension JavaScript and storage. Existing
 API-key providers do not need it. Its automated tests cover transport, storage

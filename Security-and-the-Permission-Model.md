@@ -35,13 +35,24 @@ The distinctions here matter more than they look:
 2. **Gated** — the tool exists, the model can call it, and `execute()` suspends
    until a human clicks.
 3. **Auto-approved** — a tool the user has set to `Always`, or one that touches
-   nothing (`ReadSkill`, `SearchMemory`).
+   nothing (`ReadSkill`, `SearchMemory`). Since 24 November, `CreateArtifact` and
+   `UpdateArtifact` also *ship* as `Always`: their HTML renders only in the sealed
+   sandbox and touches no page, network or user data, so a card on every chart was
+   friction with no decision behind it. That default is a setting, not an
+   exemption, and the user can set either back to Ask or Never.
 4. **Never bypassable** — point-of-no-return actions. *No* setting, including
    `Always`, can suppress these.
 
 **Absent beats denied.** A tool the model can see but not use is a tool it will
 keep trying, and every retry burns a step and a permission prompt. Removing it
 from the schema removes the loop.
+
+**A gate the user cannot reach is not a setting.** Until 25 November, five gated
+tools were missing from Settings → Permissions: `RunCode`, both screenshot tools,
+`GroupTabs` and `CloseTabs`. They always asked, which is safe, but the user could
+never set them to `Always` or `Never`, so "the user decides" was not true for them.
+They are listed now, still asking by default. A test fails when any tool is
+missing from the list.
 
 ## Why the ungated tools are ungated
 

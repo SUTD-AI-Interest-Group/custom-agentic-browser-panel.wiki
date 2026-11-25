@@ -2,24 +2,40 @@
 
 An AI agent that lives in Chrome's side panel: it reads the page you're on,
 controls it with your permission, and runs long web research in the background.
-Manifest V3, React 18, TypeScript, built on the Vercel AI SDK. API-key providers
-connect directly to the configured endpoint. The November development branch
-also includes an optional local native companion; no Lychee-hosted backend is
-enabled in that implementation.
+Manifest V3, React 18, TypeScript, built on the Vercel AI SDK. Providers are
+called directly from the browser at the endpoint you configure; there is no
+Lychee-hosted backend and no process outside the browser.
 
 This wiki is the engineering log: what we set out to build, how each feature was
 actually built, what broke, and why the code looks the way it does. It is
 written against the commit history rather than from memory — where we claim a
 bug, there's a commit, a comment, or a regression test behind it.
 
-## Latest work — 11 November 2026
+## Latest work — 21–25 November 2026
 
-The latest pass applies the same standard to every surface and background job:
+- **[Late November 2026 Update](Late-November-2026-Update)**: a streaming reply no
+  longer rewrites the whole conversation (2.3 MB/s of storage writes down to
+  7.5 KB/s); the agent's tool guidance was rewritten and measured with a local
+  model (7 of 18 scenario runs on the expected route before, 18 of 18 after);
+  the side panel's startup code is about a quarter smaller; a page-control bug
+  that had silently disabled three features is fixed; and the ChatGPT-plan
+  companion is removed.
+- **[On-Device Decider](On-Device-Decider)**: an experimental decision model that
+  runs inside the extension and takes mechanical page steps in about 0.2 s, behind
+  every existing approval gate. It was accurate on 173 answer-keyed steps and made
+  no wrong action in 37 driven ones. It was not faster end to end, and that page
+  explains why.
+
+These are engineering updates on `main`, not a store release.
+
+## Earlier in November — 11 November 2026
+
+That pass applied the same standard to every surface and background job:
 simple purpose, simple architecture, simple design, simple implementation.
 
 - **[November 2026 Update](November-2026-Update)** — background chats, native
-  WebMCP, Studio, page watches and the local companion, with the distinction
-  between merged work and the new development snapshot.
+  WebMCP, Studio, page watches and the local companion (since removed), with the
+  distinction between merged work and the new development snapshot.
 - **[Simplifying Lychee](Simplifying-Lychee)** — less copy, fewer overlapping
   states, lazy screens and change notifications. In the five-chat idle fixture,
   panel database transactions fell from 61 to zero; initial entry JavaScript was
@@ -123,6 +139,7 @@ The detailed, commit-linked release notes live in the repository [changelog](htt
 | [Rich Rendering](Rich-Rendering) | Markdown, KaTeX, citations, link cards — and a sanitizer that ate our math |
 | [Observability](Observability) | Optional Langfuse tracing, and failures that refuse to stay silent |
 | [MCP Servers and Apps](MCP-Servers-and-Apps) | Third-party MCP servers — the standard JSON, OAuth via chrome.identity, rich results, and interactive apps in a sandboxed iframe |
+| [On-Device Decider](On-Device-Decider) | An experimental in-extension decision model for page steps: shadow, assist and driver modes, and why accurate was not fast |
 
 ## Cross-cutting
 

@@ -25,10 +25,11 @@ telemetry funnel.
 This is a privacy position first: **the API-key provider connects directly to
 the endpoint you chose.** The original local-storage implementation later gained
 an envelope-encryption vault; see [Security and the Permission Model](Security-and-the-Permission-Model).
-The November development branch also includes an optional local native companion
-with separate credential storage. Neither change introduces a Lychee-hosted
-backend into that implementation. Direct browser access is also a hard
-engineering constraint, and it bit immediately:
+A local native companion for ChatGPT-plan sign-in was integrated in November and
+removed on 24 November before it reached a release, so Lychee again runs no
+process outside the browser. Neither change introduced a Lychee-hosted backend.
+Direct browser access is also a hard engineering constraint, and it bit
+immediately:
 
 - Direct calls to arbitrary API hosts are a CORS violation for any normal web
   page. What makes them legal here is the extension manifest's

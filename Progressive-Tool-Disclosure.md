@@ -24,15 +24,18 @@ when a model picks the wrong tool is to build a smarter retrieval layer. The
 cheaper fix, almost always, is to stop offering three tools that do the same
 thing. Consolidation first, machinery second.
 
-## Step two: three tools, and a catalog
+## Step two: a small core, and a catalog
 
-Now the model starts each step with an always-on core of **three**:
+Now the model starts each step with an always-on core. It began with **three**:
 
 | Tool | Role |
 | --- | --- |
 | `ReadPage` | the one capability common to nearly every turn |
 | `ToolSearch` | list what exists |
 | `GetTool` | load some by name |
+
+`DiscoverWebMcp` joined them once pages could expose their own actions, since
+those are worth checking before acting on a page. The core is four tools today.
 
 Everything else is loaded on demand. `GetTool` grows a per-turn
 `activeNames: Set<string>`, and `prepareStep` turns that set into the step's
@@ -81,3 +84,31 @@ future refactor would quietly destroy.
 **The lesson we'd pass on:** when you add a mechanism that *hides* capability,
 enumerate every path that assumed the capability was visible. The interaction
 between two safe systems is not automatically safe.
+
+## A hidden tool still has to be named
+
+Hiding schemas created a quieter failure. A model that has never been told a tool
+family exists does not search for it. It refuses from its priors ("I can't run
+code"), as we saw with `RunCode` and `CreateArtifact`. Disclosure saves tokens only
+if the model knows what it could load.
+
+Since 24 November (`1b58a77`) every prompt carries `TOOL_GUIDANCE`
+(`src/data/promptGuidance.ts`). It is product machinery appended after the user's
+editable prompt, so it reaches installs whose stored prompt predates it and
+changes with the tools. It holds:
+
+- **An inventory** of every built-in tool. A test checks it against the real
+  ToolSet and fails when a tool is missing.
+- **Direct loading.** A tool named in the inventory is loaded with `GetTool`
+  straight away. The old "ToolSearch, then GetTool" protocol spent a step on every
+  on-demand tool to look up a name the prompt had already given. `ToolSearch` is
+  for names the model does not know, such as MCP tools.
+- **One route order**: what the user already shared, a connected MCP server, the
+  page's own WebMCP actions, reading, and controlling the page last.
+- **Each connected MCP server by name**, with its exact tool names, so the model
+  can route to a server without a search round trip.
+
+Measured with Gemma 4 in LM Studio over six fixed scenarios, three runs each, the
+expected route went from 7 of 18 runs to 18 of 18 (`npm run eval:prompt:browser`).
+The details, including the one sentence that stopped the model writing fake
+artifacts, are in the [Late November 2026 Update](Late-November-2026-Update).

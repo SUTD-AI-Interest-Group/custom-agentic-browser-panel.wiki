@@ -3,6 +3,8 @@
 **[Engineering Log](Home)**
 
 **Latest work**
+- [Late November 2026 Update](Late-November-2026-Update)
+- [On-Device Decider](On-Device-Decider)
 - [November 2026 Update](November-2026-Update)
 - [Simplifying Lychee](Simplifying-Lychee)
 - [Background Work and Cleanup](Background-Work-and-Cleanup)
@@ -25,6 +27,7 @@
 - [Rich Rendering](Rich-Rendering)
 - [Observability](Observability)
 - [MCP Servers and Apps](MCP-Servers-and-Apps)
+- [On-Device Decider](On-Device-Decider)
 
 **Cross-cutting**
 - [Security and the Permission Model](Security-and-the-Permission-Model)

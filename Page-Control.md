@@ -250,3 +250,34 @@ inconsistent budgets, three different exhaustion behaviours.
 
 `e078f3c` deleted the per-session budget entirely. One 24-step budget now bounds
 *all* activity — see [Long-Horizon Turns](Long-Horizon-Turns).
+
+## Where the session lives
+
+Under durable chat (November 2026) the tools execute in the service worker, and
+the `ControlSession` lives there with them. The panel's ToolSet only supplies the
+schemas the model sees, so its own page-control gate is an inert stub.
+
+That move broke three things silently. Compaction, the control-cluster seeding
+on a new chain and the agent-state block each asked the *panel's* gate whether a
+session was open. That gate no longer held one, so the answer was always "no".
+Compaction could fold the history whose `[index]` addresses a live session
+depended on, a new chain did not preload the control tools, and the model was
+never told it had control. The worker had also been raising a generic approval
+card instead of the one that names the page and the plan.
+
+Since `7471c4b` the panel asks the worker (`chat.control.status`) and the worker's
+card carries the session's plan and host. A second `RequestPageControl` in the
+same step is refused while the first card waits. A new grant ends the previous
+session first, so its undo journal still reaches the panel instead of being
+orphaned. Teardown is unchanged: the chain's outer `finally` releases the
+session in the worker beside the panel's overlay cleanup.
+
+## A faster lane for the mechanical steps
+
+Each page action costs one chat-model step, which is 3–8 seconds on a local model.
+The experimental `FastSteps` tool (Settings → Experimental, driver mode) lets an
+on-device decision model take up to 12 steps inside a granted session. Its steps
+go through the same gates, in the same order: the session, the foreground check,
+origin fencing, a one-shot card on every point of no return, and a fresh re-check
+of the target right before acting. While a run holds the session, `ControlPage`
+and `AutofillForm` refuse. See [On-Device Decider](On-Device-Decider).

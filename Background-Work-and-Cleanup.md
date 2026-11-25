@@ -88,7 +88,7 @@ an old run cannot tear down a newer chain. “Always clean up” still needs to 
 | Research browser sessions | Release on task completion or cancellation; close unused research windows when no lease remains |
 | Page-watch tabs | Close after each check, including failure; a tab activated by the user transfers to the user |
 | Background MCP task clients | Close in `finally`, including failed checks |
-| ChatGPT companion calls | Existing port cleanup removes timeout/abort listeners; transport closure aborts work and lets the host process exit |
+| ChatGPT companion calls (removed 24 November) | Existing port cleanup removes timeout/abort listeners; transport closure aborts work and lets the host process exit |
 
 A cache's capacity limit alone does not give it an end. Three cached PDFs can
 still hold their bytes and rendering workers for the rest of a session. Reference
@@ -107,7 +107,8 @@ memory-consolidation schedule remains intentional background work.
 ## Test resources, as well as status labels
 
 The final extension suite passed **2,069 tests across 170 files**, with TypeScript
-and production builds passing too. The companion's separate suite passed 12
+and production builds passing too. The companion's separate suite (the companion
+was removed on 24 November) passed 12
 tests. Focused regressions cover host-close races, memory and DOM tenants,
 cancelled heartbeats, queued tab leases, worker/cache destruction, sandbox
 recreation, parked sessions and failed tab-ownership writes.
